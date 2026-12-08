@@ -3,25 +3,23 @@
   "authors": [
     "Elizabeth Mattijsen"
   ],
-  "build-depends": [
-  ],
   "depends": [
   ],
   "description": "provide bit related functions for arbitrarily large integers",
   "license": "Artistic-2.0",
   "name": "Bits",
-  "perl": "6.*",
   "provides": {
     "Bits": "lib/Bits.rakumod"
   },
-  "resources": [
-  ],
-  "source-url": "https://github.com/lizmat/Bits.git",
+  "raku": "6.*",
+  "support": {
+    "bugtracker": "https://github.com/lizmat/Bits/issues",
+    "email": "liz@raku.rocks",
+    "source": "https://github.com/lizmat/Bits.git"
+  },
   "tags": [
     "BITWISE",
     "UTILS"
-  ],
-  "test-depends": [
   ],
   "version": "0.0.7"
 }

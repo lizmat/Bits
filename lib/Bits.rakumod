@@ -28,8 +28,8 @@ my class IterateBits does Iterator {
         $!bitmap := nqp::islt_I(nqp::decont(bitmap),0)
           ?? bitswap(bitmap)
           !! nqp::decont(bitmap);
-        $!offset = -4;
-        $!list  := nqp::atpos($nibble2pos,0);
+        $!offset = -4;  # UNCOVERABLE
+        $!list  := nqp::atpos($nibble2pos,0);  # UNCOVERABLE
         self
     }
     method new(\bitmap) { nqp::create(self)!SET-SELF(bitmap) }
@@ -95,31 +95,66 @@ sub bits(Int:D \bitmap --> Seq:D) is export {
     Seq.new: IterateBits.new(bitmap)
 }
 
-# nibble -> number of bits conversion
-my constant $nibble2bits = nqp::list_i(0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4);
+proto sub bitcnt(|) is export {*}
+multi sub bitcnt(uint64 $x is copy) {
+    $x = nqp::sub_i(
+           $x,
+           nqp::bitand_i(
+             nqp::bitshiftr_i($x,1),
+             0x5555_5555_5555_5555
+           )
+         );
 
-sub bitcnt(Int:D \bitmap --> Int:D) is export {
+    $x = nqp::add_i(  # UNCOVERABLE
+           nqp::bitand_i($x,0x3333_3333_3333_3333),
+           nqp::bitand_i(
+             nqp::bitshiftr_i($x,2),
+             0x3333_3333_3333_3333
+           )
+         );
+
+    $x = nqp::bitand_i(  # UNCOVERABLE
+           nqp::add_i($x,nqp::bitshiftr_i($x,4)),
+           0x0F0F_0F0F_0F0F_0F0F
+         );
+
+    nqp::bitshiftr_i(
+      nqp::mul_i($x,0x0101_0101_0101_0101),
+      56
+    )
+}
+
+multi sub bitcnt(Int:D \bitmap --> Int:D) is export {
     my $bitmap := nqp::decont(bitmap);
+    my uint $ubitmap;
+    my uint $bits;
+
     nqp::if(
       $bitmap && nqp::isne_I($bitmap,-1),
       nqp::stmts(                                 # has significant bits
-        ($bitmap := nqp::if(
+        nqp::if(
           nqp::isle_I($bitmap,0),
-          bitswap($bitmap),
-          $bitmap
-        )),
-        (my int $bits = 0),
-        nqp::while(
-          $bitmap,
-          nqp::stmts(
-            ($bits = $bits + nqp::atpos_i(
-              $nibble2bits,
-              nqp::bitand_I($bitmap,0x0f,Int)
-            )),
-            ($bitmap := nqp::bitshiftr_I($bitmap,4,Int)),
-          )
+          $bitmap := bitswap($bitmap)
         ),
-        $bits
+        nqp::if(
+          nqp::isbig_I($bitmap),
+          nqp::stmts(                             # big integer, slow path
+            ($bits = bitcnt(
+              $ubitmap = nqp::bitand_I($bitmap,0xFFFF_FFFF_FFFF_FFFF,Int)
+            )),
+            nqp::while(
+              ($bitmap := nqp::bitshiftr_I($bitmap,64,Int)),
+              $bits = nqp::add_i(
+                $bits,
+                bitcnt(
+                  $ubitmap = nqp::bitand_I($bitmap,0xFFFF_FFFF_FFFF_FFFF,Int)
+                )
+              )
+            ),
+            $bits
+          ),
+          bitcnt($ubitmap = $bitmap),             # can use native logic
+        )
       ),
       0                                           # no significant bits
     )

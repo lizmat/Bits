@@ -1,4 +1,3 @@
-use v6.d;
 use Test;
 use Bits;
 
@@ -25,7 +24,7 @@ my @tests = (
   9,  2,  (0,3),  -10, False,
 );
 
-plan (@tests / 5) * 4;
+plan 2 + (@tests / 5) * 4;
 
 for @tests -> $value, $bitcnt, $bits, $bitswap, $bit1 {
     is bitcnt($value), $bitcnt,         "is bitcnt($value) == $bitcnt?";
@@ -33,5 +32,8 @@ for @tests -> $value, $bitcnt, $bits, $bitswap, $bit1 {
     is bitswap($value), $bitswap,       "is bitswap($value) == $bitswap";
     is bit($value,1),  $bit1,           "is bit($value,1) $bit1?";
 }
+
+is bitcnt(18446744073709551615), 64, '64bit ok';
+is bitcnt(18446744073709551616), 1, '64bit + 1 ok';
 
 # vim: expandtab shiftwidth=4
