@@ -4,7 +4,7 @@
   "specVersion": "1.6",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-08T14:10:02+00:00",
+    "timestamp": "2026-12-08T15:00:10+00:00",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -19,7 +19,7 @@
     "component": {
       "type": "library",
       "mime-type": "text/plain",
-      "bom-ref": "pkg:raku/zef:lizmat/Bits@0.0.8",
+      "bom-ref": "pkg:raku/zef:lizmat/Bits@0.0.9",
       "authors": [
         {
           "bom-ref": "ElizabethMattijsen",
@@ -29,7 +29,7 @@
       "publisher": "zef",
       "group": "zef:lizmat",
       "name": "Bits",
-      "version": "0.0.8",
+      "version": "0.0.9",
       "description": "provide bit related functions for arbitrarily large integers",
       "scope": "required",
       "licenses": [
@@ -41,27 +41,23 @@
           }
         }
       ],
-      "purl": "pkg:raku/zef:lizmat/Bits@0.0.8",
+      "purl": "pkg:raku/zef:lizmat/Bits@0.0.9",
       "externalReferences": [
         {
-          "url": "https://github.com/lizmat/Bits",
+          "url": "https://codeberg.org/lizmat/Bits",
           "type": "distribution"
         },
         {
-          "url": "https://raku.land/zef:lizmat/Bits?v=0.0.8",
+          "url": "https://raku.land/zef:lizmat/Bits?v=0.0.9",
           "type": "documentation"
         },
         {
-          "url": "https://github.com/lizmat/Bits/issues",
+          "url": "https://codeberg.org/lizmat/Bits/issues",
           "type": "issue-tracker"
         },
         {
           "url": "https://spdx.org/licenses/Artistic-2.0.json",
           "type": "license"
-        },
-        {
-          "url": "https://github.com/lizmat/Bits/archive/refs/tags/0.0.8.zip",
-          "type": "source-distribution"
         },
         {
           "url": "mailto:liz@raku.rocks",
@@ -233,24 +229,20 @@
   ],
   "externalReferences": [
     {
-      "url": "https://github.com/lizmat/Bits",
+      "url": "https://codeberg.org/lizmat/Bits",
       "type": "distribution"
     },
     {
-      "url": "https://raku.land/zef:lizmat/Bits?v=0.0.8",
+      "url": "https://raku.land/zef:lizmat/Bits?v=0.0.9",
       "type": "documentation"
     },
     {
-      "url": "https://github.com/lizmat/Bits/issues",
+      "url": "https://codeberg.org/lizmat/Bits/issues",
       "type": "issue-tracker"
     },
     {
       "url": "https://spdx.org/licenses/Artistic-2.0.json",
       "type": "license"
-    },
-    {
-      "url": "https://github.com/lizmat/Bits/archive/refs/tags/0.0.8.zip",
-      "type": "source-distribution"
     },
     {
       "url": "mailto:liz@raku.rocks",

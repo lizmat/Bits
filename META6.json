@@ -18,9 +18,9 @@
   ],
   "source-url": "https://codeberg.org/lizmat/Bits.git",
   "support": {
-    "bugtracker": "https://github.com/lizmat/Bits/issues",
+    "bugtracker": "https://codeberg.org/lizmat/Bits/issues",
     "email": "liz@raku.rocks",
-    "source": "https://github.com/lizmat/Bits.git"
+    "source": "https://codeberg.org/lizmat/Bits.git"
   },
   "tags": [
     "BITWISE",
@@ -28,5 +28,5 @@
   ],
   "test-depends": [
   ],
-  "version": "0.0.8"
+  "version": "0.0.9"
 }
